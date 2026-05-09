@@ -4,13 +4,11 @@
   --bg-warm: #3a2024;
   --vinyl-black: #050505;
   --vinyl-edge: #1a1a1a;
-  /* Center label — blues pulled from beach / sky / water in the album art */
-  --label-sky-highlight: #e4f2fa;
-  --label-sky-pale: #b8d9ee;
-  --label-sky-mid: #7eb8d9;
-  --label-sky-deep: #4580a8;
-  --label-text-on-sky: #0c1c2e;
-  --label-text-accent: #152f45;
+  /* Vinyl center label — "CHERRY GOOD" produce sticker */
+  --label-green-bright: #5d7d2e;
+  --label-green-mid: #4a6a22;
+  --label-green-deep: #324a14;
+  --label-cream: #fbf2d8;
 }
 
 *,
@@ -33,21 +31,37 @@ body {
   font-family: Futura, 'Futura PT', 'Futura Std', 'Century Gothic', 'Trebuchet MS', Avenir, 'Avenir Next', system-ui, sans-serif;
   font-weight: 600;
   color: #fff;
-  /* Dark cherry burgundy */
-  background: #3d0a14;
+  /* Dark fallback while the image loads */
+  background: #1a0c06;
 }
 
-/* Subtle radial vignette so the flat burgundy still has a hint of depth
-   without competing with the album/vinyl. */
+/* Wood texture background — blurred so it reads as a soft warm wall */
 body::before {
+  content: '';
+  position: fixed;
+  /* Bleed the image past the viewport so the blur edges are never visible */
+  inset: -40px;
+  z-index: -2;
+  background:
+    url('assets/AdobeStock_1907334745.jpeg') center / cover no-repeat;
+  filter: blur(5px) brightness(0.83) saturate(0.95);
+  pointer-events: none;
+}
+
+/* Grain overlay — fine SVG turbulence noise, blended for the risograph /
+   illustrated look of cherry port.png */
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 110% 90% at 50% 45%, rgba(120, 22, 42, 0.45) 0%, transparent 60%),
-    radial-gradient(ellipse 130% 100% at 50% 110%, rgba(0, 0, 0, 0.55) 0%, transparent 65%);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+  background-size: 220px 220px;
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
 }
 
 #stage {
@@ -384,65 +398,69 @@ body::before {
   mix-blend-mode: screen;
 }
 
+/* Vinyl center label = "CHERRY GOOD" sticker (BERRY GOOD inspo), dark olive
+   green with scalloped edge and grainy printed texture. */
 .vinylLabel {
   position: relative;
   width: 32%;
   height: 32%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 28%,
-    var(--label-sky-highlight) 0%,
-    var(--label-sky-pale) 42%,
-    var(--label-sky-mid) 78%,
-    var(--label-sky-deep) 100%
+  /* Same 12-lobe scalloped silhouette as the album stickers */
+  clip-path: polygon(
+    50% 10%, 56.14% 3.34%, 62.94% 1.7%, 68.01% 6.51%,
+    70% 15.36%, 78.66% 12.65%, 85.36% 14.64%, 87.35% 21.34%,
+    84.64% 30%, 93.49% 31.99%, 98.3% 37.06%, 96.67% 43.86%,
+    90% 50%, 96.67% 56.14%, 98.3% 62.94%, 93.49% 68.01%,
+    84.64% 70%, 87.35% 78.66%, 85.36% 85.36%, 78.66% 87.35%,
+    70% 84.64%, 68.01% 93.49%, 62.94% 98.3%, 56.14% 96.67%,
+    50% 90%, 43.86% 96.67%, 37.06% 98.3%, 31.99% 93.49%,
+    30% 84.64%, 21.34% 87.35%, 14.64% 85.36%, 12.65% 78.66%,
+    15.36% 70%, 6.51% 68.01%, 1.7% 62.94%, 3.34% 56.14%,
+    10% 50%, 3.34% 43.86%, 1.7% 37.06%, 6.51% 31.99%,
+    15.36% 30%, 12.65% 21.34%, 14.64% 14.64%, 21.34% 12.65%,
+    30% 15.36%, 31.99% 6.51%, 37.06% 1.7%, 43.86% 3.34%
   );
+  background:
+    /* Brown grain — gives the green a printed/risograph speckle */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0 0.08  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23b)'/></svg>"),
+    /* Dark grain over everything */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    /* Soft top highlight + olive green base */
+    radial-gradient(ellipse 70% 50% at 50% 25%, rgba(255, 255, 220, 0.14) 0%, transparent 70%),
+    radial-gradient(circle at 50% 50%, var(--label-green-bright) 0%, var(--label-green-mid) 65%, var(--label-green-deep) 100%);
+  background-size:
+    140px 140px,
+    180px 180px,
+    100% 100%,
+    100% 100%;
+  background-blend-mode: soft-light, overlay, screen, normal;
   display: grid;
   place-items: center;
   text-align: center;
-  color: var(--label-text-on-sky);
   font-family: inherit;
-  font-weight: 800;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    inset 0 0 16px rgba(8, 40, 70, 0.18);
-  overflow: hidden;
 }
 
-.labelRing {
+.labelArt {
   position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  border: 1px solid rgba(12, 55, 90, 0.45);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.labelInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4em;
-  z-index: 1;
-}
-
-.labelTitle {
-  font-size: clamp(10px, 1.15vw, 17px);
+.labelArc {
+  fill: var(--label-cream);
+  font-family: inherit;
   font-weight: 900;
-  letter-spacing: 0.02em;
-  line-height: 1.12;
-  color: var(--label-text-on-sky);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.18em;
 }
 
-.labelArtist {
-  font-size: clamp(8px, 0.82vw, 12px);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--label-text-accent);
-  margin-top: 0.5em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+.labelParen {
+  fill: var(--label-cream);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 18px;
 }
 
 .labelHole {
@@ -453,7 +471,8 @@ body::before {
   min-height: 5px;
   border-radius: 50%;
   background: #000;
-  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.25), 0 0 0 1px rgba(255, 240, 210, 0.18);
+  z-index: 2;
 }
 
 /* ---------- Tone arm (SVG overlay) ---------- */

@@ -49,11 +49,61 @@
           <div class="vinylGrooves"></div>
           <div class="vinylShine"></div>
           <div class="vinylLabel">
-            <div class="labelRing"></div>
-            <div class="labelInner">
-              <div class="labelTitle">Cherries on<br />the Beach</div>
-              <div class="labelArtist">GRDS&sup2;</div>
-            </div>
+            <svg class="labelArt" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <!-- Top arc for "CHERRY" (curves upward, text rides above center) -->
+                <path id="labelArcTop" d="M 18 55 A 32 32 0 0 1 82 55" fill="none" />
+                <!-- Bottom arc for "GOOD" (curves downward, text rides below center) -->
+                <path id="labelArcBottom" d="M 18 47 A 32 32 0 0 0 82 47" fill="none" />
+              </defs>
+
+              <text class="labelArc" font-size="11">
+                <textPath href="#labelArcTop" startOffset="50%" text-anchor="middle">
+                  CHERRY
+                </textPath>
+              </text>
+              <text class="labelArc" font-size="11">
+                <textPath href="#labelArcBottom" startOffset="50%" text-anchor="middle">
+                  GOOD
+                </textPath>
+              </text>
+
+              <!-- Parentheses framing the cherry -->
+              <text class="labelParen" x="24" y="58" text-anchor="middle">(</text>
+              <text class="labelParen" x="76" y="58" text-anchor="middle">)</text>
+
+              <!-- Cherry illustration: two cherries, twisted stems, leaf -->
+              <g transform="translate(50 52)">
+                <!-- Stems -->
+                <path
+                  d="M -6 -2 C -8 -7 -3 -11 0 -14"
+                  fill="none"
+                  stroke="#1f4a18"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M 6 -2 C 8 -7 3 -11 0 -14"
+                  fill="none"
+                  stroke="#1f4a18"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+                <!-- Leaf -->
+                <path
+                  d="M 0 -14 Q -6 -17 -10 -13 Q -6 -11 0 -14"
+                  fill="#3f8a2a"
+                  stroke="#1f4a18"
+                  stroke-width="0.6"
+                />
+                <!-- Right cherry (drawn first so left cherry overlaps) -->
+                <ellipse cx="6" cy="3" rx="7" ry="7.5" fill="#d6122a" />
+                <ellipse cx="4" cy="0.5" rx="2.5" ry="1.6" fill="#ff7a8a" opacity="0.7" />
+                <!-- Left cherry -->
+                <ellipse cx="-6" cy="4" rx="7" ry="7.5" fill="#d6122a" />
+                <ellipse cx="-8" cy="1.5" rx="2.5" ry="1.6" fill="#ff7a8a" opacity="0.7" />
+              </g>
+            </svg>
             <div class="labelHole"></div>
           </div>
         </div>
