@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cherries on the Beach — Screensaver</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div id="stage">
+      <div class="scene">
+        <!-- Distressed sleeve + produce-style PLU stickers (inspo: worn record jacket) -->
+        <div class="albumSleeve">
+          <img class="albumArt" src="assets/cherry%20beach%20cover.jpg" alt="Cherries on the Beach album cover" />
+          <div class="albumDistress" aria-hidden="true"></div>
+          <div class="albumEdgeWear" aria-hidden="true"></div>
+
+          <!-- Pink scalloped circle — same shape as white SURE in inspo, pink fill -->
+          <div class="produceSticker stkScallop stkScallopPink" aria-hidden="true">
+            <span class="stkText">GRDS<sup>2</sup></span>
+          </div>
+
+          <!-- Yellow scalloped oval — stacked lyric + sparkles -->
+          <div class="produceSticker stkScallop stkScallopYellow" aria-hidden="true">
+            <div class="stkStack stkStackLyric">
+              <span class="stkLine">ch ch ch</span>
+              <span class="stkLineWithStars">
+                <span class="stkSparkle">✻</span>
+                <span class="stkLineMid">·</span>
+                <span class="stkSparkle">✻</span>
+              </span>
+              <span class="stkLine">cherry bomb</span>
+            </div>
+          </div>
+
+          <!-- Green tag (with side V-notches) — 상큼 style -->
+          <div class="produceSticker stkTagGreen" aria-hidden="true">
+            <span class="stkText stkTextTag">PIT</span>
+          </div>
+        </div>
+
+        <!-- Static shadow plate behind the disc — does NOT spin with the vinyl -->
+        <div class="vinylShadow" aria-hidden="true"></div>
+
+        <!-- Spinning vinyl, overlapping the album cover and extending right -->
+        <div class="vinyl">
+          <div class="vinylGrooves"></div>
+          <div class="vinylShine"></div>
+          <div class="vinylLabel">
+            <div class="labelRing"></div>
+            <div class="labelInner">
+              <div class="labelTitle">Cherries on<br />the Beach</div>
+              <div class="labelArtist">GRDS&sup2;</div>
+            </div>
+            <div class="labelHole"></div>
+          </div>
+        </div>
+
+        <!-- Tone arm drawn in SVG so the shaft + cartridge + needle stay rigidly connected -->
+        <svg class="toneArm" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="baseGrad" cx="38%" cy="32%">
+              <stop offset="0%" stop-color="#f5f5f9" />
+              <stop offset="55%" stop-color="#9a9aa0" />
+              <stop offset="100%" stop-color="#4a4a52" />
+            </radialGradient>
+            <radialGradient id="pivotGrad" cx="32%" cy="28%">
+              <stop offset="0%" stop-color="#f5f5f7" />
+              <stop offset="100%" stop-color="#1a1a1e" />
+            </radialGradient>
+            <linearGradient id="shaftGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0f0f3" />
+              <stop offset="0.45" stop-color="#a4a4a8" />
+              <stop offset="1" stop-color="#54545c" />
+            </linearGradient>
+            <filter id="armShadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.55" />
+            </filter>
+          </defs>
+
+          <!-- Counterweight stub on the back side of the pivot (kept inside the viewBox) -->
+          <g filter="url(#armShadow)">
+            <line x1="1485" y1="115" x2="1545" y2="40" stroke="url(#shaftGrad)" stroke-width="14" stroke-linecap="round" />
+            <ellipse cx="1555" cy="32" rx="36" ry="28" fill="url(#baseGrad)" />
+          </g>
+
+          <!-- Main shaft from pivot to cartridge head -->
+          <g filter="url(#armShadow)">
+            <line x1="1485" y1="115" x2="1245" y2="615" stroke="url(#shaftGrad)" stroke-width="20" stroke-linecap="round" />
+          </g>
+
+          <!-- Pivot base over the rotation point -->
+          <g filter="url(#armShadow)">
+            <circle cx="1485" cy="115" r="55" fill="url(#baseGrad)" />
+            <circle cx="1485" cy="115" r="22" fill="url(#pivotGrad)" />
+            <circle cx="1480" cy="110" r="6" fill="#fff" opacity="0.4" />
+          </g>
+
+          <!-- Cartridge head + needle, rotated to align with the arm -->
+          <!-- Arm angle from pivot to tip ≈ 115° from +X. -->
+          <g transform="translate(1245 615) rotate(115)" filter="url(#armShadow)">
+            <!-- Headshell body extends past the end of the arm -->
+            <rect x="0" y="-22" width="78" height="44" rx="5" fill="#1a1a1e" />
+            <rect x="0" y="-22" width="78" height="6" rx="3" fill="#3a3a3e" />
+            <!-- Cartridge / stylus housing on the underside of the headshell -->
+            <rect x="32" y="22" width="34" height="18" rx="2" fill="#c9b88a" />
+            <!-- The needle (stylus) — short stub pointing down toward the record -->
+            <line x1="49" y1="40" x2="49" y2="56" stroke="#1a1a1e" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+:root {
+  --cherry-red: #9b1b30;
+  --deep-red: #6b0f1a;
+  --tomato-red: #cc3333;
+  --sage-green: #4a6741;
+  --leaf-green: #2d5016;
+  --dusty-blue: #4a6b8a;
+  --soft-blue: #7ba3c0;
+  --cream: #f5efe0;
+  --warm-cream: #ede3c8;
+  --dark-brown: #2c1810;
+  --warm-brown: #5c3a1e;
+  --parchment: #faf6ed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+/* Scaffold only; Step 9 fills this out */

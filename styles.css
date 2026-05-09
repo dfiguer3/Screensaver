@@ -1,0 +1,489 @@
+:root {
+  --bg-deep: #1b0f12;
+  --bg-mid: #2c1a1d;
+  --bg-warm: #3a2024;
+  --vinyl-black: #050505;
+  --vinyl-edge: #1a1a1a;
+  /* Center label — blues pulled from beach / sky / water in the album art */
+  --label-sky-highlight: #e4f2fa;
+  --label-sky-pale: #b8d9ee;
+  --label-sky-mid: #7eb8d9;
+  --label-sky-deep: #4580a8;
+  --label-text-on-sky: #0c1c2e;
+  --label-text-accent: #152f45;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  font-family: Futura, 'Futura PT', 'Futura Std', 'Century Gothic', 'Trebuchet MS', Avenir, 'Avenir Next', system-ui, sans-serif;
+  font-weight: 600;
+  color: #fff;
+  /* Dark cherry burgundy */
+  background: #3d0a14;
+}
+
+/* Subtle radial vignette so the flat burgundy still has a hint of depth
+   without competing with the album/vinyl. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 110% 90% at 50% 45%, rgba(120, 22, 42, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 130% 100% at 50% 110%, rgba(0, 0, 0, 0.55) 0%, transparent 65%);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* 16:9 stage that always fits inside the viewport. No clipping, no visible frame. */
+.scene {
+  position: absolute;
+  left: 274px;
+  top: 347px;
+  transform: translateY(-50%);
+  width: min(96vw, calc(96vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+/* ---------- Album sleeve: art + distress + produce stickers ---------- */
+.albumSleeve {
+  position: absolute;
+  left: -10%;
+  top: 0;
+  width: 59.5%;
+  height: 100%;
+  transform: rotate(-4deg) translateY(18px);
+  z-index: 1;
+  isolation: isolate;
+  filter:
+    drop-shadow(0 18px 32px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 38px 60px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.albumArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  /* Slightly muted like aged print */
+  filter: contrast(1.04) saturate(0.94) brightness(0.98);
+}
+
+/* Grain, scuffs, uneven fade — sits on top of photo */
+.albumDistress {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  background:
+    repeating-radial-gradient(circle at 17% 23%, rgba(0, 0, 0, 0.12) 0 0.5px, transparent 0.5px 3px),
+    repeating-linear-gradient(105deg, transparent 0 11px, rgba(255, 255, 255, 0.04) 11px 12px),
+    radial-gradient(ellipse 120% 90% at 50% 100%, rgba(40, 30, 25, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 70% at 20% 80%, rgba(90, 70, 55, 0.2) 0%, transparent 45%),
+    radial-gradient(ellipse 70% 50% at 75% 25%, rgba(255, 255, 255, 0.15) 0%, transparent 40%);
+}
+
+/* Worn corners / edge rub-through (tan “cardboard” like a distressed jacket) */
+.albumEdgeWear {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.12),
+    inset 0 0 48px rgba(0, 0, 0, 0.35);
+  background:
+    radial-gradient(ellipse 45% 35% at 0% 0%, rgba(210, 190, 165, 0.95) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 32% at 100% 0%, rgba(200, 185, 160, 0.9) 0%, transparent 68%),
+    radial-gradient(ellipse 50% 38% at 0% 100%, rgba(195, 175, 150, 0.88) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 35% at 100% 100%, rgba(205, 185, 165, 0.9) 0%, transparent 70%);
+}
+
+/* --- Stickers: scalloped pink (SURE), scalloped yellow oval (VODKA AND SODA),
+   green tag (상큼). Same words as before: GRDS², MMM, PIT --- */
+.produceSticker {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  /* 4-direction dark outline + soft drop shadow + tight contact shadow.
+     The 4 zero-blur drop-shadows fake a 1px die-cut sticker outline that
+     follows whatever clip-path/border-radius silhouette the element has. */
+  filter:
+    drop-shadow(1px 0 0 rgba(0, 0, 0, 0.45))
+    drop-shadow(-1px 0 0 rgba(0, 0, 0, 0.45))
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.45))
+    drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.45))
+    drop-shadow(0 5px 9px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+/* Shared 12-lobe scalloped silhouette — 48-vertex polygon that samples 4 points
+   along each scallop arc using r = inner + (outer - inner)·sin(α·π), so the
+   scallops read as smooth rounded bumps instead of star-like spikes. Stretches
+   with the bounding box, so an oval keeps the same lobe count. */
+.stkScallop {
+  clip-path: polygon(
+    50% 10%, 56.14% 3.34%, 62.94% 1.7%, 68.01% 6.51%,
+    70% 15.36%, 78.66% 12.65%, 85.36% 14.64%, 87.35% 21.34%,
+    84.64% 30%, 93.49% 31.99%, 98.3% 37.06%, 96.67% 43.86%,
+    90% 50%, 96.67% 56.14%, 98.3% 62.94%, 93.49% 68.01%,
+    84.64% 70%, 87.35% 78.66%, 85.36% 85.36%, 78.66% 87.35%,
+    70% 84.64%, 68.01% 93.49%, 62.94% 98.3%, 56.14% 96.67%,
+    50% 90%, 43.86% 96.67%, 37.06% 98.3%, 31.99% 93.49%,
+    30% 84.64%, 21.34% 87.35%, 14.64% 85.36%, 12.65% 78.66%,
+    15.36% 70%, 6.51% 68.01%, 1.7% 62.94%, 3.34% 56.14%,
+    10% 50%, 3.34% 43.86%, 1.7% 37.06%, 6.51% 31.99%,
+    15.36% 30%, 12.65% 21.34%, 14.64% 14.64%, 21.34% 12.65%,
+    30% 15.36%, 31.99% 6.51%, 37.06% 1.7%, 43.86% 3.34%
+  );
+}
+
+/* Shared sticker text — chunky rounded caps */
+.stkText {
+  font-family: inherit;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  font-size: clamp(14px, 2.2vw, 24px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.stkText sup {
+  font-size: 0.55em;
+  vertical-align: super;
+  margin-left: 0.05em;
+}
+
+/* ----- Pink scalloped circle (GRDS²) ----- */
+.stkScallopPink {
+  top: 4%;
+  left: 5%;
+  width: clamp(78px, 13vw, 116px);
+  height: clamp(78px, 13vw, 116px);
+  transform: rotate(-9deg);
+  background: #e6258a;
+}
+
+/* ----- Yellow scalloped oval — lyric + sparkles ----- */
+.stkScallopYellow {
+  top: 8%;
+  right: 5%;
+  width: clamp(86px, 14vw, 124px);
+  height: clamp(58px, 9.5vw, 82px);
+  transform: rotate(-3deg);
+  background: #ffd633;
+}
+
+.stkStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05em;
+  color: #1f1208;
+  font-family: inherit;
+  font-weight: 900;
+  font-style: italic;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  line-height: 1;
+}
+
+.stkStackLyric .stkLine {
+  font-size: clamp(6px, 1.05vw, 11px);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+.stkStackLyric .stkLineWithStars {
+  font-size: clamp(5px, 0.9vw, 9px);
+}
+
+.stkLineWithStars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: clamp(8px, 1.3vw, 13px);
+}
+
+.stkLineMid {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.stkSparkle {
+  color: #1f1208;
+  font-size: 0.95em;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(-1px);
+}
+
+/* ----- Green tag (PIT) — rectangle with V-notches on each side ----- */
+.stkTagGreen {
+  position: absolute;
+  bottom: 6%;
+  right: 4%;
+  width: clamp(70px, 11vw, 100px);
+  padding: 0.5em 0.95em 0.55em;
+  transform: rotate(-7deg);
+  /* Outer color becomes the visible inner-outline ring */
+  background: #14541f;
+  isolation: isolate;
+  /* Tag silhouette: rectangle with inverted-V notches at vertical center on
+     both left and right edges (like a perforated grocery tag). */
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 35%,
+    91% 50%,
+    100% 65%,
+    100% 100%,
+    0% 100%,
+    0% 65%,
+    9% 50%,
+    0% 35%
+  );
+}
+
+/* Inner ticket face — slightly inset, same notched silhouette, lighter green.
+   The gap between this and the outer edge reads as a printed ticket border. */
+.stkTagGreen::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  background: #3aa83a;
+  clip-path: inherit;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stkTextTag {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: clamp(15px, 2.2vw, 24px);
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+}
+
+.stkSparkleInline {
+  color: #fff;
+  font-size: 0.6em;
+  margin: 0 0.15em;
+  display: inline-block;
+  transform: translateY(-1px) rotate(8deg);
+}
+
+
+/* Static shadow plate behind the disc. Sits in the same place as .vinyl but
+   does not rotate, so the shadow stays still while the record spins. */
+.vinylShadow {
+  position: absolute;
+  left: 35%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  /* Pure shadow — the element itself is invisible */
+  background: transparent;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.35),
+    0 32px 60px rgba(0, 0, 0, 0.28);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Vinyl: overlaps the album, fits fully inside the scene ---------- */
+.vinyl {
+  position: absolute;
+  /* Center the disc at ~60% horizontal, vertically centered.
+     50% width → diameter ≈ 89% of scene height in 16:9, so it fits with breathing room. */
+  left: 35%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--vinyl-edge) 0%, var(--vinyl-black) 70%, #000 100%);
+  display: grid;
+  place-items: center;
+  animation: spin 4s linear infinite;
+  will-change: transform;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.vinylGrooves {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 100%);
+  mask-image: radial-gradient(circle, #000 60%, transparent 100%);
+}
+
+.vinylShine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.08) 25deg,
+    transparent 60deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.05) 210deg,
+    transparent 245deg,
+    transparent 360deg
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.vinylLabel {
+  position: relative;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 28%,
+    var(--label-sky-highlight) 0%,
+    var(--label-sky-pale) 42%,
+    var(--label-sky-mid) 78%,
+    var(--label-sky-deep) 100%
+  );
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--label-text-on-sky);
+  font-family: inherit;
+  font-weight: 800;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 16px rgba(8, 40, 70, 0.18);
+  overflow: hidden;
+}
+
+.labelRing {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid rgba(12, 55, 90, 0.45);
+  pointer-events: none;
+}
+
+.labelInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  z-index: 1;
+}
+
+.labelTitle {
+  font-size: clamp(10px, 1.15vw, 17px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+  color: var(--label-text-on-sky);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.labelArtist {
+  font-size: clamp(8px, 0.82vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--label-text-accent);
+  margin-top: 0.5em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.labelHole {
+  position: absolute;
+  width: 5%;
+  height: 5%;
+  min-width: 5px;
+  min-height: 5px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Tone arm (SVG overlay) ---------- */
+.toneArm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  overflow: visible;
+  /* Outer drop shadow on the entire arm assembly for extra dimension on top of
+     the per-part SVG drop shadows. */
+  filter:
+    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 22px 32px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Animation ---------- */
+@keyframes spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl {
+    animation: none;
+  }
+}
